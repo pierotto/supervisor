@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pierotto\SupervisorBundle\Infrastructure\Symfony\DependencyInjection;
+namespace Pierotto\SupervisorBundle\DependencyInjection;
 
 use Pierotto\SupervisorBundle\Domain\Supervisor\SupervisorConfigGenerator;
 use Pierotto\SupervisorBundle\Infrastructure\Symfony\Command\SupervisorGeneratorCommand;

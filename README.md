@@ -10,6 +10,7 @@ The Supervisor Bundle is a Symfony extension that simplifies the generation of s
 
 | Bundle version | PHP | Symfony |
 | --- | --- | --- |
+| 4.x | 8.4+ | 6.4, 7.4, or 8.x |
 | 3.x | 8.4+ | 6.4, 7.4, or 8.x |
 | 2.x | 8.1+ | 6.x or 7.x |
 
@@ -17,6 +18,15 @@ Version 3.0 drops support for PHP versions below 8.4 and for Symfony versions ol
 
 Version 3.1 adds the optional `group` option, which wraps all generated programs in a supervisor
 process group.
+
+### Upgrading from 3.x to 4.0
+
+The bundle class has moved, so that Symfony Flex can register it. Change it in `config/bundles.php`:
+
+```diff
+-Pierotto\SupervisorBundle\Infrastructure\Symfony\SupervisorBundle::class => ['all' => true],
++Pierotto\SupervisorBundle\SupervisorBundle::class => ['all' => true],
+```
 
 ## About
 
@@ -30,12 +40,14 @@ To get started, require the bundle and its dependencies using Composer:
 composer require pierotto/supervisor
 ```
 
-Then, register the bundle in your Symfony application:
+If you're using Symfony Flex, the bundle will be registered automatically.
+
+Otherwise, register the bundle manually:
 
 ```php
 // bundles.php
 return [
-    Pierotto\SupervisorBundle\Infrastructure\Symfony\SupervisorBundle::class => ['all' => true],
+    Pierotto\SupervisorBundle\SupervisorBundle::class => ['all' => true],
 ];
 ```
 
